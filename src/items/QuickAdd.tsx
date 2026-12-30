@@ -6,7 +6,7 @@ import { addItems } from '../storage/records'
 import { Icon } from '../ui/Icon'
 
 /** One line for one or many things: „2 l Milch, Eier, Brot“. The chips show where each will stand. */
-export function QuickAdd({ listId, listName, data }: { listId: string; listName: string; data: ShoppingSnapshot }) {
+export function QuickAdd({ listId, listName, data, onPasteLines }: { listId: string; listName: string; data: ShoppingSnapshot; onPasteLines: (text: string) => void }) {
   const [text, setText] = useState('')
   const [message, setMessage] = useState<string | null>(null)
   const input = useRef<HTMLInputElement>(null)
@@ -53,12 +53,11 @@ export function QuickAdd({ listId, listName, data }: { listId: string; listName:
             setMessage(null)
           }}
           onPaste={(event) => {
-            // A one-line field would glue pasted lines together.
+            // Several lines, e.g. a recipe: choose from them in the import window.
             const pasted = event.clipboardData.getData('text')
             if (!/\n/.test(pasted.trim())) return
             event.preventDefault()
-            const { selectionStart, selectionEnd, value } = event.currentTarget
-            setText(value.slice(0, selectionStart ?? 0) + pasted.trim().replace(/\s*[\r\n]+\s*/g, '; ') + value.slice(selectionEnd ?? value.length))
+            onPasteLines(pasted)
           }}
         />
         <button type="submit" className="primary add-button" disabled={parsed.length === 0} aria-label="Hinzufügen">

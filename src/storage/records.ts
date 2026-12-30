@@ -32,9 +32,9 @@ const sameThing = (a: ParsedItem, b: ParsedItem) => productKey(a.name) === produ
 export async function addItems(listId: string, parsed: ParsedItem[], existing: Item[]): Promise<Item[]> {
   const waiting: ParsedItem[] = existing.filter((i) => i.listId === listId && !i.doneAt)
   const added: Item[] = []
-  for (const { name, amount } of parsed) {
+  for (const { name, amount, note } of parsed) {
     if (waiting.some((w) => sameThing(w, { name, amount }))) continue
-    const item: Item = { id: newId(), listId, name, ...(amount ? { amount } : {}), createdAt: new Date().toISOString(), order: nextOrder(), updatedAt: '' }
+    const item: Item = { id: newId(), listId, name, ...(amount ? { amount } : {}), ...(note ? { note } : {}), createdAt: new Date().toISOString(), order: nextOrder(), updatedAt: '' }
     added.push(item)
     waiting.push(item)
   }

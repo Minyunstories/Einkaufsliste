@@ -1,10 +1,11 @@
 export interface ParsedItem {
   name: string
   amount?: string
+  note?: string
 }
 
-const NUMBER = String.raw`(?:\d+(?:[.,/]\d+)?(?:\s?[-–]\s?\d+(?:[.,]\d+)?)?|[½¼¾])`
-const UNIT = String.raw`(?:kg|kilo|gramm|gr|g|mg|liter|ml|cl|l|stücke?|stk|st|packungen|packung|päckchen|packs?|pckg?|pkg|pakete?|dosen?|gläser|glas|flaschen?|fl|beutel|bund|becher|kästen|kasten|kisten?|tüten?|rollen?|netze?|tafeln?|scheiben?|köpfe|kopf|zehen?|tuben?|kartons?|säcke|sack|schalen?|stangen?|würfel|el|tl)`
+const NUMBER = String.raw`(?:\d+\s?[½¼¾⅓⅔]|\d+\s\d\/\d|\d+(?:[.,/]\d+)?(?:\s?[-–]\s?\d+(?:[.,]\d+)?)?|[½¼¾⅓⅔])`
+const UNIT = String.raw`(?:kg|kilo|gramm|gr|g|mg|liter|ml|cl|l|stücke?|stk|st|packungen|packung|päckchen|packs?|pckg?|pkg|pakete?|dosen?|gläser|glas|flaschen?|fl|beutel|bund|becher|kästen|kasten|kisten?|tüten?|rollen?|netze?|tafeln?|scheiben?|köpfe|kopf|zehen?|tuben?|kartons?|säcke|sack|schalen?|stangen?|würfel|zweige?|stiele?|blätter|blatt|handvoll|prisen?|msp|messerspitzen?|spritzer|schuss|esslöffel|teelöffel|el|tl)`
 const COUNT_WORD = '(?:eine?n?|zwei|drei|vier|fünf|sechs)'
 
 const LEADING = new RegExp(String.raw`^(${NUMBER}\s?${UNIT}\b\.?|${COUNT_WORD}\s+${UNIT}(?=\s)|${NUMBER}\s?[x×]?(?=\s))\s*(?:[x×]\s+)?(.+)$`, 'i')

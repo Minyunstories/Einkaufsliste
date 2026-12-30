@@ -354,3 +354,60 @@
     max-height: 88vh;
   }
 }
+
+/* Import a recipe */
+.import-button,
+.import-paste {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  flex: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.import-paste {
+  min-height: 48px;
+  color: var(--accent);
+}
+
+.import-help {
+  margin: 0;
+}
+
+.check.chosen {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-ink);
+}
+
+.left-out .item-name,
+.left-out .item-amount {
+  color: var(--text-muted);
+}
+
+/* The button stays in reach under a long recipe. */
+.import-actions {
+  position: sticky;
+  bottom: calc(-1.25rem - env(safe-area-inset-bottom));
+  margin: 0 -1rem;
+  padding: 0.75rem 1rem calc(1rem + env(safe-area-inset-bottom));
+  background: var(--surface);
+}
+
+textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--field);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-field);
+  padding: 0.6rem 0.8rem;
+  width: 100%;
+  resize: vertical;
+}
+
+textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}

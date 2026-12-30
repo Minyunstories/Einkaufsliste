@@ -3,6 +3,7 @@
 Einkaufslisten für den Browser, die sich nach den Abteilungen im Supermarkt sortieren. Kein Hin und Her mehr zwischen den Gängen.
 
 - **Schnell eintragen**, auch mehrere Sachen auf einmal: „2 l Milch, 6 Eier, Brot“. Mengen werden erkannt.
+- **Rezepte übernehmen**: Zutaten von einer Rezeptseite kopieren und einfügen, abwählen, was schon da ist, fertig.
 - **Nach Abteilungen sortiert**: Äpfel zu Obst & Gemüse, Apfelsaft zu den Getränken. Die Reihenfolge der Abteilungen lässt sich an den eigenen Supermarkt anpassen.
 - **Lernt dazu**: Wer einen Artikel in eine andere Abteilung legt, muss das nur einmal tun.
 - **Abhaken** mit einem Tipp auf die Zeile. Abgehaktes wandert nach unten in den Wagen, bis du auf **Aufräumen** tippst.

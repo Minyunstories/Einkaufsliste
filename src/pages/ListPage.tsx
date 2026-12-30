@@ -4,6 +4,7 @@ import { rememberList } from '../app/lastList'
 import type { ShoppingSnapshot } from '../app/useShopping'
 import { ItemRow } from '../items/ItemRow'
 import { ItemSheet } from '../items/ItemSheet'
+import { ImportSheet } from '../items/ImportSheet'
 import { QuickAdd } from '../items/QuickAdd'
 import { OTHER_AISLE } from '../model/types'
 import { groupByAisle, inCart, itemsIn } from '../model/views'
@@ -13,6 +14,9 @@ import { Icon } from '../ui/Icon'
 export function ListPage({ data }: { data: ShoppingSnapshot }) {
   const { id = '' } = useParams()
   const [openId, setOpenId] = useState<string | null>(null)
+  /** The text to import; null while the window is closed. */
+  const [importing, setImporting] = useState<string | null>(null)
+  const closeImport = useCallback(() => setImporting(null), [])
   const close = useCallback(() => setOpenId(null), [])
   const list = data.lists.find((l) => l.id === id)
   const known = !!list
@@ -31,8 +35,11 @@ export function ListPage({ data }: { data: ShoppingSnapshot }) {
       <header className="page-head">
         <span className="cat-dot big" style={{ background: list.color }} />
         <h1>{list.name}</h1>
+        <button type="button" className="import-button" onClick={() => setImporting('')}>
+          <Icon name="paste" size={18} /> Rezept
+        </button>
       </header>
-      <QuickAdd key={list.id} listId={list.id} listName={list.name} data={data} />
+      <QuickAdd key={list.id} listId={list.id} listName={list.name} data={data} onPasteLines={setImporting} />
 
       {items.length === 0 && <p className="muted empty small">Hier ist noch nichts. Schreib oben hinein, was du brauchst, auch mehrere Sachen mit Komma getrennt.</p>}
       {groups.length === 0 && cart.length > 0 && <p className="all-done">Alles im Wagen.</p>}
@@ -73,6 +80,7 @@ export function ListPage({ data }: { data: ShoppingSnapshot }) {
           </ul>
         </section>
       )}
+      {importing !== null && <ImportSheet listId={list.id} initialText={importing} data={data} onClose={closeImport} />}
       {open && <ItemSheet key={open.id} item={open} data={data} onClose={close} />}
     </div>
   )

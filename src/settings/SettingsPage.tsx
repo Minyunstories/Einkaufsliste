@@ -25,7 +25,10 @@ export function SettingsPage() {
         <h2 id="tips-heading">Schneller ans Ziel</h2>
         <ul className="tips">
           <li>
-            <strong>Mehrere auf einmal:</strong> „2 l Milch, 6 Eier, Brot“ oder eine kopierte Liste einfügen.
+            <strong>Mehrere auf einmal:</strong> „2 l Milch, 6 Eier, Brot“.
+          </li>
+          <li>
+            <strong>Rezept übernehmen:</strong> auf der Rezeptseite die Zutaten (oder einfach alles) kopieren und auf der Liste über „Rezept“ einfügen.
           </li>
           <li>
             <strong>Falsche Abteilung?</strong> Drei Punkte antippen und die richtige wählen. Die App merkt sie sich für diesen Artikel.
