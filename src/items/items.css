@@ -1,0 +1,356 @@
+/* Quick add, items by aisle, the edit sheet, lists to manage */
+
+.page-sub {
+  margin: -0.4rem 0 1rem;
+  font-size: 14px;
+}
+
+.cat-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.cat-dot.big {
+  width: 13px;
+  height: 13px;
+}
+
+.count {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 13px;
+}
+
+/* Quick add: stays in reach while the list scrolls. */
+.quick-add {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  gap: 0.6rem;
+  margin: 0 -0.25rem 0.5rem;
+  padding: calc(0.4rem + env(safe-area-inset-top)) 0.25rem 0.6rem;
+  background: var(--bg);
+}
+
+.quick-line {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.quick-line input {
+  flex: 1;
+  min-width: 0;
+}
+
+.add-button,
+.add-button.primary {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+.quick-message {
+  margin: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  max-height: 30vh;
+  overflow-y: auto;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 30px;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--chip-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Aisles */
+.aisle {
+  margin-top: 1.1rem;
+}
+
+.aisle-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.3rem 0 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  border-bottom: 1px solid var(--border);
+}
+
+.aisle-hint {
+  margin: 0.5rem 0 0;
+}
+
+.all-done {
+  margin: 1.5rem 0;
+  text-align: center;
+  font-weight: 700;
+  color: var(--ok);
+}
+
+.cart {
+  margin-top: 2rem;
+}
+
+.cart-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.3rem;
+}
+
+.cart-head .aisle-head {
+  flex: 1;
+  border: 0;
+}
+
+.cleanup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.item-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem 0.15rem;
+  border: 0;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.item-main:hover:not(:disabled) {
+  background: transparent;
+}
+
+.item-text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+
+.item-name {
+  font-size: 16.5px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.item-note {
+  font-size: 13px;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.item-amount {
+  flex: none;
+  max-width: 40%;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.item-more {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  color: var(--text-muted);
+}
+
+.item-row.done .item-name {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.item-row.done .item-amount,
+.item-row.done .item-note {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  color: transparent;
+}
+
+.check.checked {
+  background: var(--text-muted);
+  border-color: var(--text-muted);
+  color: var(--bg);
+}
+
+/* Sheets: from the bottom on the phone, a window on a large screen */
+.sheet-backdrop {
+  place-items: end center;
+  padding: 0;
+}
+
+.sheet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px 24px 0 0;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 1rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.sheet-head h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.sheet-body {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.name-row {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.sheet-hint {
+  margin: -0.4rem 0 0;
+  padding-left: 0.2rem;
+}
+
+.sheet-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+.sheet-actions button,
+.add-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Lists and aisles to manage */
+.manage-list {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+}
+
+.manage-row {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  min-height: 50px;
+  border-bottom: 1px solid var(--line);
+}
+
+.manage-name {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
+.manage-row .icon-button {
+  flex: none;
+  width: 38px;
+}
+
+.aisle-number {
+  flex: none;
+  width: 1.7rem;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.color-dot {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  margin: 0 0.3rem 0 0.2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+}
+
+.add-link {
+  color: var(--accent);
+  font-size: 14px;
+}
+
+@media (max-width: 420px) {
+  .manage-row .icon-button {
+    width: 34px;
+  }
+}
+
+@media (min-width: 800px) {
+  .sheet-backdrop {
+    place-items: center;
+    padding: 1rem;
+  }
+
+  .sheet {
+    width: min(560px, 100%);
+    border-radius: 24px;
+    max-height: 88vh;
+  }
+}
