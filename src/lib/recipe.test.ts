@@ -27,6 +27,11 @@ test('only the ingredients copied', () => {
   expect(show(PART.replace('ZUTATEN\n', ''))).toEqual(READ)
 })
 
+test('boxes with a space, missing on the first line, and Windows line ends', () => {
+  const copied = PART.replace('ZUTATEN\n▢', '').replace(/▢/g, '▢ ').replace(/\n/g, '\r\n')
+  expect(show(copied)).toEqual(READ)
+})
+
 test('the whole page copied: menus, prose and steps are left out', () => {
   const page = `Startseite
 Zubereitung

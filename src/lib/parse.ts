@@ -14,7 +14,7 @@ const TRAILING = new RegExp(String.raw`^(.+?)[\s,(]+(${NUMBER}\s?(?:${UNIT}\.?|[
 
 /** „2 l Milch“, „Milch 2 l“, „6 Eier“, „Mehl 500g“, „3x Joghurt“. */
 export function parseItem(text: string): ParsedItem {
-  const clean = text.trim().replace(/^[-*•]\s+/, '').replace(/\s+/g, ' ')
+  const clean = text.trim().replace(/^(?:[▢☐☑□◻✓✔]\s*|[-*•]\s+)+/, '').replace(/\s+/g, ' ')
   const leading = LEADING.exec(clean)
   if (leading) return { name: capital(leading[2].trim()), amount: leading[1].trim() }
   const trailing = TRAILING.exec(clean)

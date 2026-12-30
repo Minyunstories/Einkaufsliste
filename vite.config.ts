@@ -8,7 +8,7 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      // A new version waits until it is accepted (see UpdateNotice).
+      // The app decides when a new version takes over (see main.tsx).
       registerType: 'prompt',
       injectRegister: false,
       includeAssets: ['apple-touch-icon.png', 'favicon.png'],

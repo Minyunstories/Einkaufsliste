@@ -13,8 +13,8 @@ export function announceUpdate(apply: Apply): void {
 }
 
 /**
- * Offers a new app version. It is never applied on its own, so a reload
- * cannot interrupt writing.
+ * Offers a new app version. Shown only when it could not be taken over at once,
+ * because something was being written (see main.tsx).
  */
 export function UpdateNotice() {
   const [apply, setApply] = useState<Apply | null>(() => waiting)

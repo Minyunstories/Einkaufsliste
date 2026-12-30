@@ -15,6 +15,7 @@ test.each([
   ['ein Bund Petersilie', 'Petersilie', 'ein Bund'],
   ['2-3 Zitronen', 'Zitronen', '2-3'],
   ['- brot', 'Brot', undefined],
+  ['▢ 100 g Schmand', 'Schmand', '100 g'],
   ['Mehl Type 405', 'Mehl Type 405', undefined],
   ['1 Glas Honig', 'Honig', '1 Glas'],
   ['2 Limetten', 'Limetten', '2'],
