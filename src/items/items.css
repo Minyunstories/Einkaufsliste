@@ -184,7 +184,8 @@
 
 .item-amount {
   flex: none;
-  max-width: 40%;
+  max-width: 42%;
+  text-align: right;
   font-size: 14px;
   font-weight: 600;
   color: var(--accent);
